@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: unzip -o "CRT_EFFECT*.zip"
       - run: |
-          sed -i 's/{ progress = p }/{ this@MainActivity.progress = p }/' CRT_EFFECT/app/src/main/java/com/crteffect/browser/MainActivity.kt
+          sed -i 's/\bprogress\b/pageLoad/g; s/LinearProgressIndicator(pageLoad =/LinearProgressIndicator(progress =/' CRT_EFFECT/app/src/main/java/com/crteffect/browser/MainActivity.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
